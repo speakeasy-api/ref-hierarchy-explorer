@@ -1,0 +1,102 @@
+{
+  "name": "ref-hierarchy-explorer",
+  "displayName": "JSON Schema $ref Hierarchy Explorer",
+  "description": "Navigate and explore $ref hierarchies in JSON Schema documents (YAML/JSON)",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onLanguage:json",
+    "onLanguage:jsonc"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ref-hierarchy-explorer",
+          "title": "$ref Explorer",
+          "icon": "$(references)"
+        }
+      ]
+    },
+    "views": {
+      "ref-hierarchy-explorer": [
+        {
+          "id": "refUsagesView",
+          "name": "$ref Usages",
+          "contextualTitle": "Where this $ref is used"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "refHierarchy.refresh",
+        "title": "Refresh $ref Usages",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "refHierarchy.findRefAtCursor",
+        "title": "Find $ref at Cursor",
+        "icon": "$(search)"
+      },
+      {
+        "command": "refHierarchy.goToDefinition",
+        "title": "Go to Definition",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "refHierarchy.refresh",
+          "when": "view == refUsagesView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "refHierarchy.goToDefinition",
+          "when": "view == refUsagesView",
+          "group": "inline"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "refHierarchy.findRefAtCursor",
+          "when": "editorLangId == yaml || editorLangId == json || editorLangId == jsonc",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "refHierarchy.findRefAtCursor",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorLangId == yaml || editorLangId == json || editorLangId == jsonc"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}
